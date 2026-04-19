@@ -1,0 +1,11 @@
+id: gpt-4o
+name: GPT-4o
+provider: openai
+api_model_id: gpt-4o
+context_window: 128000
+max_output: 4096
+cost_input_per_1k: 0.005
+cost_output_per_1k: 0.015
+privacy_tier: public
+capabilities: [text, vision]
+status: online

@@ -1,0 +1,10 @@
+/target
+/dist
+/node_modules
+data/*.db
+data/artifacts/
+data/logs/
+.env
+*.swp
+.DS_Store
+Thumbs.db

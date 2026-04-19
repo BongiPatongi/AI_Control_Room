@@ -1,0 +1,36 @@
+id: code-review
+name: Code Review Batch
+version: 1
+description: Review code changes for quality and security
+policies:
+  max_cost_per_run: 0.50
+  retry_limit: 1
+  timeout_default: 90
+steps:
+  - id: load-diff
+    name: Load code diff
+    type: noop
+  - id: review-quality
+    name: Review code quality
+    type: model_call
+    model: gpt-4o
+    instruction: code-review/v1.0
+    timeout: 90
+  - id: review-security
+    name: Review security
+    type: model_call
+    model: gpt-4o
+    instruction: security-review/v1.0
+    timeout: 90
+  - id: approve-merge
+    name: Approve merge
+    type: human_gate
+    gate:
+      type: approval
+      prompt: Review AI findings and approve/reject merge
+  - id: report
+    name: Generate report
+    type: model_call
+    model: gpt-4o-mini
+    instruction: review-report/v1.0
+    timeout: 60

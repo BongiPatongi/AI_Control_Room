@@ -1,0 +1,96 @@
+:root {
+  --bg-base: #0B0E14;
+  --bg-surface: #111720;
+  --bg-surface2: #161D2A;
+  --bg-selected: #1E2A3A;
+  --border: #1E2A3A;
+  --border-hi: #2A3A50;
+  --border-focused: #56D4DD;
+  --text: #C5CDD8;
+  --text-dim: #5A6A7E;
+  --text-bright: #E8EDF3;
+  --green: #3DDC84;
+  --amber: #F5A623;
+  --red: #E5534B;
+  --cyan: #56D4DD;
+  --blue: #4A9EF5;
+  --purple: #A78BFA;
+  --orange: #E89055;
+  --green-dim: #1A3D2A;
+  --amber-dim: #3D2E10;
+  --red-dim: #3D1A18;
+  --cyan-dim: #14333D;
+  --blue-dim: #142A4D;
+  --purple-dim: #261D4D;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+.react-grid-item.react-grid-placeholder {
+  background: var(--cyan) !important;
+  opacity: 0.08 !important;
+  border: 2px dashed var(--cyan) !important;
+  border-radius: 4px !important;
+}
+
+.react-grid-item.react-draggable-dragging {
+  opacity: 0.85;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.react-grid-item > .react-resizable-handle {
+  background: none !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+.react-grid-item > .react-resizable-handle::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 4px !important;
+  bottom: 4px !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-right: 2px solid var(--text-dim) !important;
+  border-bottom: 2px solid var(--text-dim) !important;
+}
+.react-grid-item:hover > .react-resizable-handle::after {
+  border-color: var(--cyan) !important;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--cyan) !important;
+  outline-offset: 2px !important;
+}
+
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

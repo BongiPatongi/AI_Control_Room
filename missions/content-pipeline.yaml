@@ -1,0 +1,45 @@
+id: content-pipeline
+name: Content Pipeline
+version: 2
+description: Generate a blog article from source documents
+policies:
+  max_cost_per_run: 1.00
+  retry_limit: 2
+  timeout_default: 120
+steps:
+  - id: load-docs
+    name: Load source documents
+    type: noop
+  - id: extract-topics
+    name: Extract key topics
+    type: model_call
+    model: gpt-4o
+    instruction: topic-extract/v1.0
+    timeout: 60
+  - id: generate-outline
+    name: Generate article outline
+    type: model_call
+    model: gpt-4o
+    instruction: outline-gen/v1.0
+    timeout: 60
+  - id: review-outline
+    name: Review outline
+    type: human_gate
+    gate:
+      type: approval
+      prompt: Review the generated outline before proceeding to draft
+  - id: draft-article
+    name: Draft article
+    type: model_call
+    model: gpt-4o
+    instruction: article-draft/v1.0
+    timeout: 180
+  - id: quality-check
+    name: Quality check
+    type: model_call
+    model: gpt-4o-mini
+    instruction: quality-check/v1.0
+    timeout: 60
+  - id: publish
+    name: Publish artifact
+    type: noop

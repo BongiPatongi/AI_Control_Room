@@ -1,0 +1,11 @@
+[package]
+name = "acr-registry"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+acr-domain = { path = "../acr-domain" }
+serde.workspace = true
+serde_yaml.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
